@@ -1,13 +1,18 @@
 # Reproducing the experiment
 
-1. Use Python and install the packages in `requirements.txt`.
-2. Obtain the Paddy Dataset from the official UCI page listed in `../data/DATASET.md`.
-3. Put `paddy+dataset.zip` in `data/`, or upload it when the notebook requests a ZIP file in Colab.
-4. Open `../notebooks/Klasifikasi_Varietas_Padi_Topik_4.ipynb`.
-5. Run all cells from top to bottom. Use the saved seed (42) and the documented stratified split/CV setup.
-6. Do not present the all-feature or Trash-only diagnostic scores as the main model performance; they are included to demonstrate outcome-leakage risk.
+1. Clone repository ini.
+2. Install dependensi:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Gunakan dataset yang sudah tersedia di `data/paddy_dataset.zip`. Arsip berisi `paddydataset.csv`. Saat menjalankan notebook di Google Colab, unggah ZIP ini apabila notebook meminta file.
+4. Buka `notebooks/Klasifikasi_Varietas_Padi_Topik_4.ipynb`.
+5. Jalankan semua sel secara berurutan. Gunakan random seed 42 dan skema stratified split/CV yang didokumentasikan.
+6. Jangan menyajikan skor diagnostik seluruh fitur atau fitur `Trash` sebagai hasil utama; kedua skenario itu digunakan untuk menunjukkan risiko outcome leakage.
 
-Expected main results from the report/notebook:
+Expected main results from the report:
 - Decision Tree tuned CV macro-F1: 0.3456.
 - Decision Tree test accuracy: 0.3504.
 - Decision Tree test macro-F1: 0.3392.
+
+Dataset source: UCI Machine Learning Repository, Paddy Dataset (ID 1186), DOI 10.24432/C55W3J, CC BY 4.0. Details and checksum are documented in `../data/DATASET.md`.
