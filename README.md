@@ -38,6 +38,11 @@ Dataset yang dianalisis terdiri dari 2.789 baris dan 45 kolom. Audit menemukan 4
 
 Decision Tree terpilih berdasarkan macro-F1 cross-validation setelah tuning. Pada data uji, Decision Tree memperoleh **accuracy 0,3504** dan **macro-F1 0,3392**. Hasil ini menunjukkan kemampuan pemisahan tiga varietas masih terbatas.
 
+### Dataset tersedia di repository
+Arsip dataset sudah disertakan di **[`data/paddy_dataset.zip`](data/paddy_dataset.zip)**. Arsip tersebut berisi `paddydataset.csv` sebanyak 527.912 byte. Hash SHA-256 CSV: `72d0d8bb09d8a96eace5c929b47a996c58aea8854c2fac69bf08d6b6248fd0d3`.
+
+Sumber resmi: [UCI Paddy Dataset (ID 1186)](https://archive.ics.uci.edu/dataset/1186/paddy+dataset). DOI: https://doi.org/10.24432/C55W3J. Dataset menggunakan lisensi CC BY 4.0; cantumkan atribusi kepada UCI saat menggunakan data.
+
 ### Catatan validitas dan data leakage
 Eksperimen diagnostik dengan seluruh fitur menghasilkan macro-F1 CV Decision Tree 0,9994; skenario hanya menggunakan fitur hasil panen `Trash` menghasilkan 0,9198. Nilai tersebut **bukan hasil utama**: fitur cuaca selama musim tanam dan fitur hasil panen dapat membawa informasi yang belum tersedia pada waktu pemilihan varietas. Beberapa fitur praktik budidaya pada subset utama juga masih perlu diverifikasi waktu pencatatannya.
 
@@ -45,7 +50,8 @@ Eksperimen diagnostik dengan seluruh fitur menghasilkan macro-F1 CV Decision Tre
 ```text
 .
 ├── data/
-│   └── DATASET.md
+│   ├── DATASET.md
+│   └── paddy_dataset.zip
 ├── docs/
 │   └── REPRODUKSI.md
 ├── notebooks/
@@ -60,14 +66,11 @@ Eksperimen diagnostik dengan seluruh fitur menghasilkan macro-F1 CV Decision Tre
    ```bash
    pip install -r requirements.txt
    ```
-3. Unduh Paddy Dataset dari UCI (tautan di `data/DATASET.md`) dan letakkan arsip dengan nama `paddy+dataset.zip` di folder `data/` atau unggah saat diminta oleh notebook di Google Colab.
+3. Dataset sudah tersedia pada `data/paddy_dataset.zip`. Buka arsip tersebut atau unggah ZIP ketika notebook meminta file di Google Colab.
 4. Buka `notebooks/Klasifikasi_Varietas_Padi_Topik_4.ipynb` di Google Colab atau Jupyter dan jalankan sel secara berurutan.
 
 Notebook Colab yang dicantumkan pada laporan:
 https://colab.research.google.com/drive/1cS1kiSHaejr5fAQk4vzh_iAC69nHzo6L?usp=sharing
-
-## Sumber data
-Subramaniyan, M. (2023). *Paddy Dataset*. UCI Machine Learning Repository, dataset ID 1186. DOI: https://doi.org/10.24432/C55W3J. Dataset menggunakan lisensi CC BY 4.0; cantumkan atribusi kepada UCI saat menggunakan data.
 
 ## Batasan
 Hasil eksperimen berlaku untuk dataset dan skema validasi ini. Hasil belum dapat digunakan sebagai rekomendasi varietas pratanam tanpa verifikasi waktu ketersediaan fitur dan validasi pada wilayah serta musim berbeda.
