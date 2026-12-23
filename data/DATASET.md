@@ -6,8 +6,11 @@
 - DOI: https://doi.org/10.24432/C55W3J
 - License: CC BY 4.0
 
-Download the official ZIP/CSV from UCI and save the ZIP as `paddy+dataset.zip` in this folder, or upload the file when prompted by the Colab notebook.
+## File dalam repository
+Arsip dataset tersedia sebagai [`paddy_dataset.zip`](paddy_dataset.zip). Di dalamnya terdapat `paddydataset.csv` berukuran 527.912 byte.
 
-The experiment used the downloaded `paddydataset.csv` file: 2,789 rows × 45 columns before cleaning; 451 exact duplicate rows were removed, leaving 2,338 observations.
+SHA-256 CSV: `72d0d8bb09d8a96eace5c929b47a996c58aea8854c2fac69bf08d6b6248fd0d3`.
 
-The data file itself is not stored in this repository yet; this document records the canonical source and exact filename expected by the notebook.
+Dataset yang dianalisis pada proyek terdiri dari 2.789 baris dan 45 kolom. Sebanyak 451 baris duplikat persis dihapus sehingga tersisa 2.338 observasi. Tidak ditemukan nilai hilang.
+
+Sumber data dan lisensi: Subramaniyan, M. (2023), *Paddy Dataset*, UCI Machine Learning Repository, CC BY 4.0.
