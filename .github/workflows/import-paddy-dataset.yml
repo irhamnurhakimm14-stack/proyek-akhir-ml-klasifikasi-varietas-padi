@@ -1,0 +1,45 @@
+name: Import and verify Paddy Dataset
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-paddy-dataset.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  import-dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download official UCI archive and verify exact CSV
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://archive.ics.uci.edu/static/public/1186/paddy%2Bdataset.zip" \
+            --output data/paddy_dataset.zip
+          unzip -t data/paddy_dataset.zip
+          CSV_SHA="$(unzip -p data/paddy_dataset.zip paddydataset.csv | sha256sum | cut -d' ' -f1)"
+          echo "CSV SHA256: ${CSV_SHA}"
+          test "${CSV_SHA}" = "72d0d8bb09d8a96eace5c929b47a996c58aea8854c2fac69bf08d6b6248fd0d3"
+          unzip -p data/paddy_dataset.zip paddydataset.csv | wc -c
+          test "$(unzip -p data/paddy_dataset.zip paddydataset.csv | wc -c)" -eq 527912
+
+      - name: Commit verified dataset to main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/paddy_dataset.zip
+          if git diff --cached --quiet; then
+            echo "Verified dataset already committed."
+            exit 0
+          fi
+          git commit -m "data: add verified UCI Paddy Dataset archive"
+          git push origin HEAD:main
